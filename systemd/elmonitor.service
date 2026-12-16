@@ -1,0 +1,14 @@
+[Unit]
+Description=Embedded Linux System Monitor (elmonitor)
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/elmonitor watch --interval 2 --json >> /var/log/elmonitor.jsonl
+Restart=on-failure
+RestartSec=5
+User=elmonitor
+StandardOutput=journal
+
+[Install]
+WantedBy=multi-user.target
