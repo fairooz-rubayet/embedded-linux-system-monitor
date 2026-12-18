@@ -1,6 +1,6 @@
 # Embedded Linux System Monitor
 
-[![CI](https://github.com/jayemabu-spec/embedded-linux-system-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/jayemabu-spec/embedded-linux-system-monitor/actions/workflows/ci.yml)
+[![CI](https://github.com/fairooz-rubayet/embedded-linux-system-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/fairooz-rubayet/embedded-linux-system-monitor/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![C11](https://img.shields.io/badge/C-11-blue.svg)](c/cmonitor.c)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -14,7 +14,7 @@ everything demoable on any platform.
 ## Quick start
 
 ```bash
-git clone https://github.com/jayemabu-spec/embedded-linux-system-monitor.git
+git clone https://github.com/fairooz-rubayet/embedded-linux-system-monitor.git
 cd embedded-linux-system-monitor
 pip install -e ".[test]"   # plain `pip install -e .` skips the test deps
 
