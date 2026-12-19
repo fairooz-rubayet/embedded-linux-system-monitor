@@ -5,7 +5,7 @@
 [![C11](https://img.shields.io/badge/C-11-blue.svg)](c/cmonitor.c)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Embedded Linux system monitoring** — CPU, memory, disk, uptime, process and
+**Embedded Linux system monitoring**, CPU, memory, disk, uptime, process and
 temperature telemetry read directly from `/proc` and `/sys`, reported as JSON
 or a terminal dashboard, deployable as a systemd service. A small C probe
 (`cmonitor`) covers the same ground natively, and a seeded simulator keeps
@@ -52,16 +52,16 @@ flowchart LR
     CM[cmonitor.c<br/>native C probe] --> JSON2[JSON lines]
 ```
 
-1. **CPU** — aggregate jiffies from `/proc/stat`; usage percent is computed
+1. **CPU**, aggregate jiffies from `/proc/stat`; usage percent is computed
    between successive snapshots (second call onwards), since-boot on the first.
-2. **Memory** — `MemTotal`/`MemAvailable` (with a `MemFree+Buffers+Cached`
+2. **Memory**, `MemTotal`/`MemAvailable` (with a `MemFree+Buffers+Cached`
    fallback for very old kernels).
-3. **Processes** — per-PID `/proc/<pid>/stat` parsing that copes with spaces
+3. **Processes**, per-PID `/proc/<pid>/stat` parsing that copes with spaces
    and parentheses inside `comm`, ranked by RSS.
-4. **Temperatures** — every `thermal_zone*/temp` and `hwmon*/temp*_input`
+4. **Temperatures**, every `thermal_zone*/temp` and `hwmon*/temp*_input`
    reading under `/sys/class`; when the host exposes no sensor the field is
    `null`, never fabricated.
-5. **GPIO** — a small abstraction (`elmon/gpio.py`) with `NullGPIO` (no Pi
+5. **GPIO**, a small abstraction (`elmon/gpio.py`) with `NullGPIO` (no Pi
    attached) and `SimulatedGPIO` implementations. A real Raspberry Pi
    backend is intentionally not faked: no Pi hardware was available during
    development (see Limitations).
